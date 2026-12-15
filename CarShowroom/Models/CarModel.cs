@@ -33,7 +33,6 @@ namespace CarShowroom.Models
         [Display(Name = "Ngày tạo")]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        // Navigation properties
         public virtual ICollection<Car> Cars { get; set; } = new List<Car>();
     }
 }

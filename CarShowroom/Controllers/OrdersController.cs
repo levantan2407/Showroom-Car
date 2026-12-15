@@ -21,7 +21,6 @@ namespace CarShowroom.Controllers
             _userManager = userManager;
         }
 
-        // GET: /Orders/Create?carId=5
         [HttpGet]
         public async Task<IActionResult> Create(int? carId)
         {
@@ -61,7 +60,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Orders/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(OrderCreateViewModel model)
@@ -115,7 +113,6 @@ namespace CarShowroom.Controllers
                 return RedirectToAction("Details", "Cars", new { id = model.CarId });
             }
 
-            // Generate Unique Order Code: ORD-yyyyMMdd-XXX
             var todayStr = DateTime.Now.ToString("yyyyMMdd");
             var countToday = await _context.Orders.CountAsync(o => o.OrderCode.StartsWith($"ORD-{todayStr}"));
             var seq = countToday + 1;
@@ -149,7 +146,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(Success), new { id = order.Id });
         }
 
-        // GET: /Orders/Success/5
         [HttpGet]
         public async Task<IActionResult> Success(int id)
         {
@@ -167,7 +163,6 @@ namespace CarShowroom.Controllers
             return View(order);
         }
 
-        // GET: /Orders/MyOrders
         [HttpGet]
         public async Task<IActionResult> MyOrders()
         {
@@ -185,7 +180,6 @@ namespace CarShowroom.Controllers
             return View(orders);
         }
 
-        // GET: /Orders/Details/5
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -204,7 +198,6 @@ namespace CarShowroom.Controllers
             return View(order);
         }
 
-        // POST: /Orders/RequestCancel
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RequestCancel(int id, string cancelRequestReason)

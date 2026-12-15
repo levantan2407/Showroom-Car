@@ -64,7 +64,6 @@ namespace CarShowroom.Models
         [Display(Name = "Ngày cập nhật")]
         public DateTime? UpdatedAt { get; set; }
 
-        // Navigation
         public virtual ICollection<WarrantyRequest> WarrantyRequests { get; set; } = new List<WarrantyRequest>();
     }
 }

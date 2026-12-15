@@ -20,7 +20,6 @@ namespace CarShowroom.Controllers
             _userManager = userManager;
         }
 
-        // GET: /Warranties/Check
         [HttpGet]
         public async Task<IActionResult> Check(string? searchTerm)
         {
@@ -48,7 +47,6 @@ namespace CarShowroom.Controllers
             return View(viewModel);
         }
 
-        // GET: /Warranties/MyWarranties
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> MyWarranties()
@@ -70,7 +68,6 @@ namespace CarShowroom.Controllers
             return View(warranties);
         }
 
-        // GET: /Warranties/Details/5
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> Details(int id)
@@ -91,7 +88,6 @@ namespace CarShowroom.Controllers
             return View(warranty);
         }
 
-        // GET: /Warranties/CreateRequest?warrantyId=5
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> CreateRequest(int? warrantyId)
@@ -122,7 +118,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Warranties/CreateRequest
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -160,7 +155,6 @@ namespace CarShowroom.Controllers
                 return View(model);
             }
 
-            // Generate unique request code: REQ-yyyyMMdd-XXX
             var todayStr = DateTime.Now.ToString("yyyyMMdd");
             var countToday = await _context.WarrantyRequests.CountAsync(r => r.RequestCode.StartsWith($"REQ-{todayStr}"));
             var seq = countToday + 1;
@@ -191,7 +185,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(MyRequests));
         }
 
-        // GET: /Warranties/MyRequests
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> MyRequests()

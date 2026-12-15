@@ -11,8 +11,7 @@
 </div>
 
 <div class="container mb-5">
-    <!-- Search Box -->
-    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 max-w-700 mx-auto bg-white mb-5">
+<div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 max-w-700 mx-auto bg-white mb-5">
         <form method="get" asp-action="Check">
             <label class="form-label fw-bold text-dark mb-2">Nhập Mã Bảo Hành hoặc Số VIN (Số khung xe)</label>
             <div class="input-group input-group-lg mb-3">
@@ -27,9 +26,7 @@
             </small>
         </form>
     </div>
-
-    <!-- Search Result -->
-    @if (Model.HasSearched)
+@if (Model.HasSearched)
     {
         @if (Model.Warranty != null)
         {

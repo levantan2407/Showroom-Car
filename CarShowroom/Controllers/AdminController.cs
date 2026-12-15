@@ -26,9 +26,6 @@ namespace CarShowroom.Controllers
             _environment = environment;
         }
 
-        // ==========================================
-        // 1. DASHBOARD
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Dashboard()
         {
@@ -36,7 +33,6 @@ namespace CarShowroom.Controllers
 
             var now = DateTime.Now;
 
-            // Stats counts
             var totalCars = await _context.Cars.CountAsync();
             var availableCars = await _context.Cars.CountAsync(c => c.Status == CarStatus.DangKinhDoanh);
             var soldCars = await _context.Cars.CountAsync(c => c.Status == CarStatus.DaBan);
@@ -46,7 +42,6 @@ namespace CarShowroom.Controllers
             var pendingWarrantyRequests = await _context.WarrantyRequests.CountAsync(r => r.Status == WarrantyRequestStatus.ChoTiepNhan);
             var pendingAppointments = await _context.MaintenanceAppointments.CountAsync(a => a.Status == AppointmentStatus.ChoXacNhan);
 
-            // Recent Lists
             var recentOrders = await _context.Orders
                 .Include(o => o.Car)
                 .OrderByDescending(o => o.CreatedAt)
@@ -60,7 +55,6 @@ namespace CarShowroom.Controllers
                 .Take(5)
                 .ToListAsync();
 
-            // Monthly Sales & Revenue for the last 6 months
             var monthlyLabels = new List<string>();
             var monthlySales = new List<int>();
             var monthlyRevenues = new List<decimal>();
@@ -72,7 +66,6 @@ namespace CarShowroom.Controllers
                 var monthName = $"T{monthDate.Month}/{monthDate.Year}";
                 monthlyLabels.Add(monthName);
 
-                // Sales & revenue from completed vehicle ownerships
                 var soldInMonth = await _context.VehicleOwnerships
                     .Where(vo => vo.PurchaseDate.Year == monthDate.Year && vo.PurchaseDate.Month == monthDate.Month)
                     .ToListAsync();
@@ -80,7 +73,6 @@ namespace CarShowroom.Controllers
                 monthlySales.Add(soldInMonth.Count);
                 monthlyRevenues.Add(soldInMonth.Sum(vo => vo.PurchasePrice));
 
-                // Warranty requests in month
                 var reqsInMonth = await _context.WarrantyRequests
                     .CountAsync(r => r.CreatedAt.Year == monthDate.Year && r.CreatedAt.Month == monthDate.Month);
                 monthlyWarrantyReqs.Add(reqsInMonth);
@@ -111,9 +103,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // ==========================================
-        // 2. QUẢN LÝ XE (CARS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Cars(string? searchTerm, int? brandId, CarStatus? status, int page = 1)
         {
@@ -182,7 +171,6 @@ namespace CarShowroom.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CarCreate(AdminCarEditViewModel model)
         {
-            // Auto generate CarCode if not provided
             if (string.IsNullOrWhiteSpace(model.Car.CarCode))
             {
                 var count = await _context.Cars.CountAsync();
@@ -225,7 +213,6 @@ namespace CarShowroom.Controllers
 
             if (ModelState.IsValid)
             {
-                // Handle file upload if any
                 if (model.ImageFile != null && model.ImageFile.Length > 0)
                 {
                     var uploadsDir = Path.Combine(_environment.WebRootPath, "uploads");
@@ -370,7 +357,6 @@ namespace CarShowroom.Controllers
             var car = await _context.Cars.FindAsync(id);
             if (car == null) return NotFound();
 
-            // Constraint check: cannot delete if vehicle has orders, ownerships, warranties, appointments or histories
             var hasOrders = await _context.Orders.AnyAsync(o => o.CarId == id);
             var hasOwnership = await _context.VehicleOwnerships.AnyAsync(vo => vo.CarId == id);
             var hasWarranties = await _context.Warranties.AnyAsync(w => w.CarId == id);
@@ -390,9 +376,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(Cars));
         }
 
-        // ==========================================
-        // 3. QUẢN LÝ DANH MỤC XE (BRANDS & CATEGORIES)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Categories()
         {
@@ -498,9 +481,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(Categories));
         }
 
-        // ==========================================
-        // 4. QUẢN LÝ KHÁCH HÀNG (CUSTOMERS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Customers(string? searchTerm, int page = 1)
         {
@@ -557,9 +537,6 @@ namespace CarShowroom.Controllers
             return View(customer);
         }
 
-        // ==========================================
-        // 5. QUẢN LÝ ĐƠN MUA XE (ORDERS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Orders(string? searchTerm, OrderStatus? status, int page = 1)
         {
@@ -640,7 +617,6 @@ namespace CarShowroom.Controllers
             order.AdminNotes = adminNotes;
             order.UpdatedAt = DateTime.Now;
 
-            // Đồng bộ trạng thái xe theo tiến trình đơn hàng
             if (order.Car != null)
             {
                 if (status == OrderStatus.DaXacNhan || status == OrderStatus.DangHoanTat)
@@ -671,7 +647,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(OrderDetails), new { id });
         }
 
-        // DATABASE TRANSACTION FOR COMPLETING TRANSACTION
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> OrderComplete(int id, string licensePlate, decimal? purchasePrice, int warrantyMonths = 36)
@@ -682,9 +657,9 @@ namespace CarShowroom.Controllers
 
             if (order == null) return NotFound();
 
-            if (order.Status != OrderStatus.DangHoanTat)
+            if (order.Status != OrderStatus.DaXacNhan && order.Status != OrderStatus.DangHoanTat)
             {
-                TempData["ErrorMessage"] = "Chỉ có thể bàn giao xe khi đơn hàng ở trạng thái 'Đang hoàn tất thủ tục'.";
+                TempData["ErrorMessage"] = "Chỉ có thể bàn giao xe khi đơn hàng ở trạng thái 'Đã xác nhận mua' hoặc 'Đang hoàn tất thủ tục'.";
                 return RedirectToAction(nameof(OrderDetails), new { id });
             }
 
@@ -721,20 +696,16 @@ namespace CarShowroom.Controllers
                 return RedirectToAction(nameof(OrderDetails), new { id });
             }
 
-            // Transaction Start
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-                // 1. Cập nhật trạng thái đơn hàng thành Đã hoàn thành
                 order.Status = OrderStatus.DaHoanThanh;
                 order.UpdatedAt = DateTime.Now;
                 order.AdminNotes = "Đã xác nhận hoàn tất giao dịch và bàn giao xe cho khách hàng.";
 
-                // 2. Cập nhật trạng thái xe thành Đã bán
                 car.Status = CarStatus.DaBan;
                 car.UpdatedAt = DateTime.Now;
 
-                // 3. Luôn tạo mới hồ sơ sở hữu xe cho khách hàng
                 var price = purchasePrice ?? car.Price;
                 var ownership = new VehicleOwnership
                 {
@@ -750,7 +721,6 @@ namespace CarShowroom.Controllers
                 _context.VehicleOwnerships.Add(ownership);
                 await _context.SaveChangesAsync();
 
-                // 4. Luôn tạo mới hồ sơ bảo hành cho xe
                 var year = DateTime.Now.Year;
                 var countWrt = await _context.Warranties.CountAsync(w => w.WarrantyCode.StartsWith($"WRT-{year}"));
                 var seqWrt = countWrt + 1;
@@ -777,7 +747,6 @@ namespace CarShowroom.Controllers
                 _context.Warranties.Add(warranty);
                 await _context.SaveChangesAsync();
 
-                // 5. Tự động hủy các đơn đặt mua khác của cùng chiếc xe này
                 var otherPendingOrders = await _context.Orders
                     .Where(o => o.CarId == car.Id && o.Id != order.Id && o.Status != OrderStatus.DaHoanThanh && o.Status != OrderStatus.DaHuy)
                     .ToListAsync();
@@ -794,7 +763,6 @@ namespace CarShowroom.Controllers
                     await _context.SaveChangesAsync();
                 }
 
-                // Commit Transaction
                 await transaction.CommitAsync();
 
                 TempData["SuccessMessage"] = $"Xác nhận hoàn tất giao dịch thành công! Xe đã chuyển sang trạng thái 'Đã bán', tạo hồ sơ sở hữu và kích hoạt bảo hành.";
@@ -909,9 +877,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(OrderDetails), new { id });
         }
 
-        // ==========================================
-        // 6. QUẢN LÝ XE ĐÃ BÁN (SOLD CARS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> SoldCars(string? searchTerm, int page = 1)
         {
@@ -950,7 +915,6 @@ namespace CarShowroom.Controllers
             return View(soldCars);
         }
 
-        // GET: /Admin/Warranties
         [HttpGet]
         public async Task<IActionResult> Warranties(string? searchTerm, WarrantyStatus? status, int page = 1)
         {
@@ -1039,9 +1003,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(WarrantyDetails), new { id });
         }
 
-        // ==========================================
-        // 8. QUẢN LÝ YÊU CẦU BẢO HÀNH (WARRANTY REQUESTS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> WarrantyRequests(WarrantyRequestStatus? status, int page = 1)
         {
@@ -1146,9 +1107,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(WarrantyRequestDetails), new { id });
         }
 
-        // ==========================================
-        // 9. QUẢN LÝ LỊCH BẢO DƯỠNG (APPOINTMENTS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Appointments(AppointmentStatus? status, int page = 1)
         {
@@ -1295,7 +1253,6 @@ namespace CarShowroom.Controllers
             appt.CompletedDate = DateTime.Now;
             appt.UpdatedAt = DateTime.Now;
 
-            // Automatically create a MaintenanceHistory record if not created yet
             if (!await _context.MaintenanceHistories.AnyAsync(h => h.AppointmentId == appt.Id))
             {
                 var history = new MaintenanceHistory
@@ -1317,9 +1274,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(Appointments));
         }
 
-        // ==========================================
-        // 10. QUẢN LÝ LỊCH SỬ BẢO DƯỠNG (HISTORIES)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> MaintenanceHistories(int? carId, int page = 1)
         {
@@ -1394,9 +1348,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(MaintenanceHistories));
         }
 
-        // ==========================================
-        // 11. QUẢN LÝ TÀI KHOẢN (USERS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Users(string? searchTerm, int page = 1)
         {
@@ -1434,7 +1385,6 @@ namespace CarShowroom.Controllers
             var user = await _userManager.FindByIdAsync(id);
             if (user == null) return NotFound();
 
-            // Cannot lock yourself
             var currentUserId = _userManager.GetUserId(User);
             if (user.Id == currentUserId)
             {
@@ -1445,7 +1395,6 @@ namespace CarShowroom.Controllers
             user.IsActive = !user.IsActive;
             await _userManager.UpdateAsync(user);
 
-            // Thu hồi phiên đăng nhập ngay lập tức khi khóa tài khoản
             if (!user.IsActive)
             {
                 await _userManager.UpdateSecurityStampAsync(user);
@@ -1455,9 +1404,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(Users));
         }
 
-        // ==========================================
-        // 12. BÁO CÁO THỐNG KÊ (REPORTS)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Reports(int? year, int? month)
         {
@@ -1479,7 +1425,6 @@ namespace CarShowroom.Controllers
             var soldCars = await ownershipsQuery.OrderByDescending(vo => vo.PurchaseDate).ToListAsync();
             var totalRevenue = soldCars.Sum(vo => vo.PurchasePrice);
 
-            // Maintenance cost
             var maintenanceQuery = _context.MaintenanceHistories
                 .Include(h => h.Car)
                 .Include(h => h.Customer)
@@ -1492,7 +1437,6 @@ namespace CarShowroom.Controllers
             var maintenanceRecords = await maintenanceQuery.OrderByDescending(h => h.MaintenanceDate).ToListAsync();
             var totalMaintenanceCost = maintenanceRecords.Sum(h => h.Cost ?? 0);
 
-            // Warranty statistics
             var activeWarranties = await _context.Warranties.CountAsync(w => w.Status == WarrantyStatus.ConHan);
             var expiredWarranties = await _context.Warranties.CountAsync(w => w.Status == WarrantyStatus.HetHan);
 
@@ -1510,9 +1454,6 @@ namespace CarShowroom.Controllers
             return View();
         }
 
-        // ==========================================
-        // 13. XUẤT BÁO CÁO (EXPORT REPORT - CSV/EXCEL)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> ExportReport(int? year, int? month)
         {
@@ -1556,13 +1497,11 @@ namespace CarShowroom.Controllers
 
             var sb = new System.Text.StringBuilder();
 
-            // Tiêu đề báo cáo
             sb.AppendLine("BÁO CÁO TỔNG HỢP HOẠT ĐỘNG KINH DOANH VÀ DỊCH VỤ SHOWROOM");
             sb.AppendLine($"Kỳ báo cáo:,{EscapeCsv(periodText)}");
             sb.AppendLine($"Thời gian xuất báo cáo:,{DateTime.Now:dd/MM/yyyy HH:mm:ss}");
             sb.AppendLine();
 
-            // 1. Chỉ số tổng quan
             sb.AppendLine("--- TỔNG HỢP CHỈ SỐ KINH DOANH & DỊCH VỤ ---");
             sb.AppendLine("Chỉ tiêu,Số lượng,Doanh thu / Giá trị,Đơn vị");
             sb.AppendLine($"Số lượng xe đã bàn giao,{soldCars.Count},{totalRevenue:#,##0},VNĐ");
@@ -1572,7 +1511,6 @@ namespace CarShowroom.Controllers
             sb.AppendLine($"Bảo hành đã hết hạn,{expiredWarranties},-,Hợp đồng");
             sb.AppendLine();
 
-            // 2. Danh sách xe bàn giao
             sb.AppendLine("--- DANH SÁCH XE ĐÃ BÀN GIAO TRONG KỲ ---");
             sb.AppendLine("STT,Mã đơn,Ngày bàn giao,Họ tên khách hàng,Số điện thoại,Email,Tên xe,Mã xe,Biển số,Số VIN,Giá bán (VNĐ)");
             int idxCar = 1;
@@ -1586,7 +1524,6 @@ namespace CarShowroom.Controllers
             }
             sb.AppendLine();
 
-            // 3. Danh sách bảo dưỡng
             sb.AppendLine("--- DANH SÁCH LƯỢT DỊCH VỤ BẢO DƯỠNG TRONG KỲ ---");
             sb.AppendLine("STT,Ngày bảo dưỡng,Họ tên khách hàng,Số điện thoại,Tên xe,Mã xe,Nội dung bảo dưỡng,Chi phí (VNĐ),Ghi chú");
             int idxMaint = 1;

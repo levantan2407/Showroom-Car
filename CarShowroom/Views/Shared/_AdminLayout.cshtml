@@ -7,16 +7,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Quản trị AutoCare Showroom</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 CSS -->
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="bg-light">
@@ -27,8 +23,7 @@
     }
 
     <div class="admin-wrapper">
-        <!-- Sidebar -->
-        <aside class="admin-sidebar" id="adminSidebar">
+<aside class="admin-sidebar" id="adminSidebar">
             <div class="admin-sidebar-header d-flex align-items-center justify-content-between">
                 <a class="navbar-brand-logo" asp-controller="Admin" asp-action="Dashboard">
                     <span class="logo-icon"><i class="bi bi-shield-shaded"></i></span>
@@ -121,11 +116,8 @@
                 </form>
             </div>
         </aside>
-
-        <!-- Main Content Area -->
-        <div class="admin-content">
-            <!-- Admin Header -->
-            <header class="admin-header">
+<div class="admin-content">
+<header class="admin-header">
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" id="sidebarToggle">
                         <i class="bi bi-list fs-5"></i>
@@ -159,9 +151,7 @@
                     </div>
                 </div>
             </header>
-
-            <!-- Alerts -->
-            <div class="container-fluid px-4 mt-3">
+<div class="container-fluid px-4 mt-3">
                 @if (TempData["SuccessMessage"] != null)
                 {
                     <div class="alert alert-success alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">
@@ -179,25 +169,17 @@
                     </div>
                 }
             </div>
-
-            <!-- Page Body -->
-            <main class="container-fluid px-4 py-3 flex-grow-1">
+<main class="container-fluid px-4 py-3 flex-grow-1">
                 @RenderBody()
             </main>
-
-            <!-- Admin Footer -->
-            <footer class="bg-white border-top py-3 px-4 text-muted small text-center">
+<footer class="bg-white border-top py-3 px-4 text-muted small text-center">
                 AutoCare Showroom Admin Panel &bull; Bản quyền &copy; 2026
             </footer>
         </div>
     </div>
-
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Custom Admin JS -->
-    <script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
         document.getElementById('sidebarToggle')?.addEventListener('click', function() {
             document.getElementById('adminSidebar')?.classList.toggle('show');
         });

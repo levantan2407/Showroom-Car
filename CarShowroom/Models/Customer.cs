@@ -41,7 +41,6 @@ namespace CarShowroom.Models
         [Display(Name = "Ngày cập nhật")]
         public DateTime? UpdatedAt { get; set; }
 
-        // Navigation properties
         public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
         public virtual ICollection<VehicleOwnership> VehicleOwnerships { get; set; } = new List<VehicleOwnership>();
         public virtual ICollection<Warranty> Warranties { get; set; } = new List<Warranty>();

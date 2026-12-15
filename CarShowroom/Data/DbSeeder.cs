@@ -14,10 +14,8 @@ namespace CarShowroom.Data
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-            // Ensure database is created & migrated
             await context.Database.MigrateAsync();
 
-            // 1. Seed Roles
             string[] roles = { "Admin", "User" };
             foreach (var role in roles)
             {
@@ -27,7 +25,6 @@ namespace CarShowroom.Data
                 }
             }
 
-            // 2. Seed Admin User
             var adminEmail = configuration["AdminSettings:Email"] ?? "admin@autocare.com";
             var adminPassword = configuration["AdminSettings:Password"] ?? "Admin@123456";
             var adminFullName = configuration["AdminSettings:FullName"] ?? "Quản trị viên Showroom";
@@ -52,7 +49,6 @@ namespace CarShowroom.Data
                 {
                     await userManager.AddToRoleAsync(adminUser, "Admin");
 
-                    // Create Customer record for admin
                     if (!await context.Customers.AnyAsync(c => c.UserId == adminUser.Id))
                     {
                         context.Customers.Add(new Customer
@@ -69,7 +65,6 @@ namespace CarShowroom.Data
                 }
             }
 
-            // 3. Seed Demo Customer User
             var demoEmail = "khachhang@autocare.com";
             var demoPassword = "User@123456";
             var demoFullName = "Trần Minh Quân";
@@ -110,7 +105,6 @@ namespace CarShowroom.Data
                 }
             }
 
-            // 4. Seed Car Brands
             if (!await context.CarBrands.AnyAsync())
             {
                 var brands = new List<CarBrand>
@@ -127,7 +121,6 @@ namespace CarShowroom.Data
                 await context.SaveChangesAsync();
             }
 
-            // 5. Seed Car Categories
             if (!await context.CarCategories.AnyAsync())
             {
                 var categories = new List<CarCategory>
@@ -144,7 +137,6 @@ namespace CarShowroom.Data
                 await context.SaveChangesAsync();
             }
 
-            // 6. Seed Car Models
             if (!await context.CarModels.AnyAsync())
             {
                 var toyota = await context.CarBrands.FirstAsync(b => b.Name == "Toyota");
@@ -187,7 +179,6 @@ namespace CarShowroom.Data
                 await context.SaveChangesAsync();
             }
 
-            // 7. Seed Cars
             if (!await context.Cars.AnyAsync())
             {
                 var camry = await context.CarModels.FirstAsync(m => m.Name == "Camry");
@@ -438,7 +429,6 @@ namespace CarShowroom.Data
                 await context.SaveChangesAsync();
             }
 
-            // 8. Seed sample sold car and warranty for demo customer
             if (!await context.VehicleOwnerships.AnyAsync())
             {
                 var demoCustomer = await context.Customers.FirstOrDefaultAsync(c => c.Email == demoEmail);
@@ -446,10 +436,8 @@ namespace CarShowroom.Data
 
                 if (demoCustomer != null && soldCar != null)
                 {
-                    // Update car status to DaBan
                     soldCar.Status = CarStatus.DaBan;
 
-                    // Create Order
                     var order = new Order
                     {
                         OrderCode = "ORD-20240115-001",
@@ -470,7 +458,6 @@ namespace CarShowroom.Data
                     context.Orders.Add(order);
                     await context.SaveChangesAsync();
 
-                    // Create Ownership
                     var ownership = new VehicleOwnership
                     {
                         CustomerId = demoCustomer.Id,
@@ -485,7 +472,6 @@ namespace CarShowroom.Data
                     context.VehicleOwnerships.Add(ownership);
                     await context.SaveChangesAsync();
 
-                    // Create Warranty (3 years)
                     var warranty = new Warranty
                     {
                         WarrantyCode = "WRT-2024-001",
@@ -502,7 +488,6 @@ namespace CarShowroom.Data
                     context.Warranties.Add(warranty);
                     await context.SaveChangesAsync();
 
-                    // Create a past maintenance record
                     var history = new MaintenanceHistory
                     {
                         CustomerId = demoCustomer.Id,

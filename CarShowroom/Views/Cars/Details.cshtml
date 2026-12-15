@@ -3,8 +3,6 @@
     ViewData["Title"] = Model.Name + " - Chi tiết xe";
     var relatedCars = ViewBag.RelatedCars as List<CarShowroom.Models.Car> ?? new List<CarShowroom.Models.Car>();
 }
-
-<!-- Breadcrumbs -->
 <div class="bg-light py-2 border-bottom">
     <div class="container">
         <nav aria-label="breadcrumb">
@@ -19,8 +17,7 @@
 
 <div class="container my-5">
     <div class="row g-5">
-        <!-- Left: Image & Description -->
-        <div class="col-lg-7">
+<div class="col-lg-7">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
                 <div class="position-relative" style="height: 420px; background-color: #f1f3f5;">
                     <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" : Model.ImageUrl)" 
@@ -46,9 +43,7 @@
                     }
                 </div>
             </div>
-
-            <!-- Detailed Description Card -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+<div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
                 <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
                     <i class="bi bi-info-circle text-primary me-2"></i>Mô Tả Chi Tiết
                 </h5>
@@ -56,9 +51,7 @@
                     @(string.IsNullOrEmpty(Model.Description) ? "Hiện chưa có mô tả chi tiết cho dòng xe này." : Model.Description)
                 </p>
             </div>
-
-            <!-- Showroom Warranty Commitment Card -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
                 <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
                     <i class="bi bi-shield-check text-warning me-2"></i>Chính Sách & Cam Kết Tại Showroom
                 </h5>
@@ -90,9 +83,7 @@
                 </div>
             </div>
         </div>
-
-        <!-- Right: Specs & Actions -->
-        <div class="col-lg-5">
+<div class="col-lg-5">
             <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top bg-white" style="top: 90px;">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-light text-dark border px-2 py-1">Mã xe: @Model.CarCode</span>
@@ -105,9 +96,7 @@
                     <small class="text-muted d-block">Giá niêm yết (Đã bao gồm VAT):</small>
                     <span class="fs-2 fw-bold text-danger">@Model.Price.ToString("N0") VNĐ</span>
                 </div>
-
-                <!-- Action Buttons -->
-                <div class="d-grid gap-2 my-4">
+<div class="d-grid gap-2 my-4">
                     @if (Model.Status == CarStatus.DangKinhDoanh)
                     {
                         <a asp-controller="Orders" asp-action="Create" asp-route-carId="@Model.Id" class="btn btn-gold btn-lg fw-bold shadow-sm py-3">
@@ -125,9 +114,7 @@
                         <i class="bi bi-telephone me-2"></i> Liên Hệ Tư Vấn & Lái Thử
                     </a>
                 </div>
-
-                <!-- Technical Specification Table -->
-                <h5 class="fw-bold text-dark mb-3">Thông Số Kỹ Thuật</h5>
+<h5 class="fw-bold text-dark mb-3">Thông Số Kỹ Thuật</h5>
                 <div class="table-responsive">
                     <table class="table table-sm table-striped border-0 mb-0">
                         <tbody>
@@ -184,9 +171,7 @@
             </div>
         </div>
     </div>
-
-    <!-- Related Cars -->
-    @if (relatedCars.Any())
+@if (relatedCars.Any())
     {
         <div class="mt-5 pt-5 border-top">
             <h4 class="fw-bold mb-4">Các Mẫu Xe Tương Tự Có Thể Bạn Quan Tâm</h4>

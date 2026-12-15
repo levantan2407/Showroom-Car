@@ -16,8 +16,6 @@
         ? $"Tháng {selectedMonth.Value:D2} / {selectedYear}"
         : $"Năm {selectedYear}";
 }
-
-<!-- Header -->
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
         <h4 class="fw-bold text-dark mb-0"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Báo Cáo Thống Kê</h4>
@@ -29,8 +27,6 @@
         </a>
     </div>
 </div>
-
-<!-- Time Filter Card -->
 <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white">
     <form method="get" asp-action="Reports">
         <div class="row g-2 align-items-center">
@@ -60,8 +56,6 @@
         </div>
     </form>
 </div>
-
-<!-- Report Summary Cards -->
 <div class="row g-3 mb-4">
     <div class="col-md-3 col-sm-6">
         <div class="stat-card">
@@ -115,8 +109,6 @@
         </div>
     </div>
 </div>
-
-<!-- 1. Detailed Table of Sold Cars -->
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
     <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
         <h6 class="fw-bold text-dark mb-0">
@@ -168,8 +160,6 @@
         </table>
     </div>
 </div>
-
-<!-- 2. Detailed Table of Maintenance Records -->
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
     <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
         <h6 class="fw-bold text-dark mb-0">

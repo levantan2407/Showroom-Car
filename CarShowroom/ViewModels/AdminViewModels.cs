@@ -17,7 +17,6 @@ namespace CarShowroom.ViewModels
         public List<Order> RecentOrders { get; set; } = new();
         public List<WarrantyRequest> RecentWarrantyRequests { get; set; } = new();
 
-        // Chart Data
         public List<string> MonthlyLabels { get; set; } = new();
         public List<int> MonthlySales { get; set; } = new();
         public List<decimal> MonthlyRevenues { get; set; } = new();

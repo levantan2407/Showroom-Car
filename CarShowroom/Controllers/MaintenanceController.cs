@@ -21,7 +21,6 @@ namespace CarShowroom.Controllers
             _userManager = userManager;
         }
 
-        // GET: /Maintenance/Book
         [HttpGet]
         public async Task<IActionResult> Book()
         {
@@ -53,7 +52,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Maintenance/Book
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Book(AppointmentCreateViewModel model)
@@ -73,7 +71,6 @@ namespace CarShowroom.Controllers
                 ModelState.AddModelError("AppointmentDate", "Ngày hẹn bảo dưỡng không được nằm trong quá khứ.");
             }
 
-            // Kiểm tra xe đã có lịch hẹn bảo dưỡng trong ngày đã chọn hay chưa
             var hasSameDayAppointment = await _context.MaintenanceAppointments.AnyAsync(a =>
                 a.CarId == model.CarId &&
                 a.AppointmentDate.Date == model.AppointmentDate.Date &&
@@ -85,7 +82,6 @@ namespace CarShowroom.Controllers
                 ModelState.AddModelError("AppointmentDate", "Chiếc xe này đã có lịch hẹn bảo dưỡng vào ngày đã chọn.");
             }
 
-            // Kiểm tra giới hạn khung giờ (tối đa 3 xe cho mỗi khung giờ trong ngày)
             var slotCount = await _context.MaintenanceAppointments.CountAsync(a =>
                 a.AppointmentDate.Date == model.AppointmentDate.Date &&
                 a.TimeSlot == model.TimeSlot &&
@@ -108,7 +104,6 @@ namespace CarShowroom.Controllers
                 return View(model);
             }
 
-            // Generate unique appointment code: APT-yyyyMMdd-XXX
             var todayStr = DateTime.Now.ToString("yyyyMMdd");
             var countToday = await _context.MaintenanceAppointments.CountAsync(a => a.AppointmentCode.StartsWith($"APT-{todayStr}"));
             var seq = countToday + 1;
@@ -138,7 +133,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(MyAppointments));
         }
 
-        // POST: /Maintenance/Cancel/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Cancel(int id)
@@ -167,7 +161,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction(nameof(MyAppointments));
         }
 
-        // GET: /Maintenance/MyAppointments
         [HttpGet]
         public async Task<IActionResult> MyAppointments()
         {
@@ -185,7 +178,6 @@ namespace CarShowroom.Controllers
             return View(appointments);
         }
 
-        // GET: /Maintenance/MyHistories
         [HttpGet]
         public async Task<IActionResult> MyHistories()
         {

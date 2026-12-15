@@ -2,8 +2,6 @@
 @{
     ViewData["Title"] = "Danh sách xe ô tô";
 }
-
-<!-- Page Header -->
 <div class="bg-dark text-white py-4 mb-4" style="background: linear-gradient(135deg, var(--primary-navy), var(--navy-card));">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
@@ -19,21 +17,17 @@
 </div>
 
 <div class="container mb-5">
-    <!-- Filter Card -->
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+<div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
         <form method="get" asp-action="Index">
             <div class="row g-3">
-                <!-- Search Term -->
-                <div class="col-lg-3 col-md-6">
+<div class="col-lg-3 col-md-6">
                     <label class="form-label small fw-semibold text-muted">Từ khóa tìm kiếm</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
                         <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control border-start-0" placeholder="Tên xe, mã xe..." />
                     </div>
                 </div>
-
-                <!-- Brand Filter -->
-                <div class="col-lg-2 col-md-6">
+<div class="col-lg-2 col-md-6">
                     <label class="form-label small fw-semibold text-muted">Hãng xe</label>
                     <select name="BrandId" class="form-select">
                         <option value="">Tất cả hãng xe</option>
@@ -43,9 +37,7 @@
                         }
                     </select>
                 </div>
-
-                <!-- Category Filter -->
-                <div class="col-lg-2 col-md-6">
+<div class="col-lg-2 col-md-6">
                     <label class="form-label small fw-semibold text-muted">Loại xe</label>
                     <select name="CategoryId" class="form-select">
                         <option value="">Tất cả loại xe</option>
@@ -55,18 +47,14 @@
                         }
                     </select>
                 </div>
-
-                <!-- Price Filter -->
-                <div class="col-lg-3 col-md-6">
+<div class="col-lg-3 col-md-6">
                     <label class="form-label small fw-semibold text-muted">Khoảng giá (VNĐ)</label>
                     <div class="d-flex gap-2">
                         <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="Từ" />
                         <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Đến" />
                     </div>
                 </div>
-
-                <!-- Sorting -->
-                <div class="col-lg-2 col-md-6">
+<div class="col-lg-2 col-md-6">
                     <label class="form-label small fw-semibold text-muted">Sắp xếp</label>
                     <select name="SortOrder" class="form-select">
                         <option value="" selected="@(string.IsNullOrEmpty(Model.SortOrder))">Mới nhất</option>
@@ -75,9 +63,7 @@
                         <option value="year_desc" selected="@(Model.SortOrder == "year_desc")">Năm: Mới nhất</option>
                     </select>
                 </div>
-
-                <!-- Filter Actions -->
-                <div class="col-12 d-flex justify-content-end gap-2 pt-2 border-top">
+<div class="col-12 d-flex justify-content-end gap-2 pt-2 border-top">
                     <a asp-action="Index" class="btn btn-outline-secondary px-3 btn-sm">
                         <i class="bi bi-arrow-counterclockwise me-1"></i> Xóa bộ lọc
                     </a>
@@ -88,9 +74,7 @@
             </div>
         </form>
     </div>
-
-    <!-- Cars Grid -->
-    @if (!Model.Cars.Any())
+@if (!Model.Cars.Any())
     {
         <div class="card border-0 shadow-sm rounded-4 text-center py-5">
             <div class="py-4">
@@ -178,9 +162,7 @@
                 </div>
             }
         </div>
-
-        <!-- Pagination Controls -->
-        @if (Model.TotalPages > 1)
+@if (Model.TotalPages > 1)
         {
             <nav aria-label="Page navigation" class="d-flex justify-content-center">
                 <ul class="pagination shadow-sm">

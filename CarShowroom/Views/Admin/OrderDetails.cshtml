@@ -12,8 +12,7 @@
 </div>
 
 <div class="row g-4">
-    <!-- Left Column: Details -->
-    <div class="col-lg-8">
+<div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
                 <h5 class="fw-bold text-dark mb-0">Thông Tin Đơn Hàng</h5>
@@ -41,9 +40,7 @@
                     }
                 </div>
             </div>
-
-            <!-- Vehicle Summary -->
-            <div class="card bg-light border-0 rounded-3 p-3 mb-4">
+<div class="card bg-light border-0 rounded-3 p-3 mb-4">
                 <div class="row align-items-center g-3">
                     <div class="col-md-3">
                         <img src="@(string.IsNullOrEmpty(Model.Car?.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" : Model.Car.ImageUrl)" 
@@ -60,9 +57,7 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Customer & Order Information -->
-            <div class="row g-4">
+<div class="row g-4">
                 <div class="col-md-6 border-end">
                     <h6 class="fw-bold text-dark mb-2">Thông Tin Khách Hàng</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
@@ -98,11 +93,8 @@
             }
         </div>
     </div>
-
-    <!-- Right Column: Operations / Actions -->
-    <div class="col-lg-4">
-        <!-- 0. Yêu cầu hủy đơn từ khách hàng (nếu có) -->
-        @if (Model.IsCancelRequested && Model.Status != OrderStatus.DaHuy)
+<div class="col-lg-4">
+@if (Model.IsCancelRequested && Model.Status != OrderStatus.DaHuy)
         {
             <div class="card border-danger border-2 shadow-sm rounded-4 p-4 bg-white mb-4">
                 <div class="d-flex align-items-center text-danger mb-2">
@@ -133,9 +125,7 @@
                 </div>
             </div>
         }
-
-        <!-- 1. Transaction Complete Action -->
-        @if (Model.Status != OrderStatus.DaHoanThanh && Model.Status != OrderStatus.DaHuy)
+@if (Model.Status != OrderStatus.DaHoanThanh && Model.Status != OrderStatus.DaHuy)
         {
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
                 <h6 class="fw-bold text-success mb-2"><i class="bi bi-check2-circle me-1"></i>Hoàn Tất Giao Dịch & Giao Xe</h6>
@@ -148,9 +138,7 @@
                 </button>
             </div>
         }
-
-        <!-- 2. Status Update Action -->
-        @if (Model.Status != OrderStatus.DaHoanThanh && Model.Status != OrderStatus.DaHuy)
+@if (Model.Status != OrderStatus.DaHoanThanh && Model.Status != OrderStatus.DaHuy)
         {
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
                 <h6 class="fw-bold text-dark mb-3"><i class="bi bi-arrow-repeat me-1"></i>Cập Nhật Tiến Trình</h6>
@@ -177,9 +165,7 @@
                     </button>
                 </form>
             </div>
-
-            <!-- 3. Cancel Action -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
                 <h6 class="fw-bold text-danger mb-2"><i class="bi bi-x-circle me-1"></i>Hủy Đơn Hàng</h6>
                 <form asp-action="OrderCancel" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này?');">
                     @Html.AntiForgeryToken()
@@ -198,8 +184,6 @@
         }
     </div>
 </div>
-
-<!-- Modal Reject Cancel Request -->
 <div class="modal fade" id="rejectCancelModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0">

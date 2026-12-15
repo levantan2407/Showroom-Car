@@ -10,8 +10,6 @@
     </a>
     <span class="badge bg-light text-dark border p-2">Mã KH: #@Model.Id</span>
 </div>
-
-<!-- Customer Profile Summary -->
 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
     <div class="row align-items-center g-3">
         <div class="col-md-2 text-center">
@@ -43,8 +41,6 @@
         </div>
     </div>
 </div>
-
-<!-- Tabs for Histories -->
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
     <div class="card-header bg-white border-bottom p-0">
         <ul class="nav nav-tabs card-header-tabs m-0 px-3" id="customerTab" role="tablist">
@@ -64,8 +60,7 @@
     </div>
     <div class="card-body p-4">
         <div class="tab-content" id="customerTabContent">
-            <!-- 1. Owned Cars -->
-            <div class="tab-pane fade show active" id="cars" role="tabpanel">
+<div class="tab-pane fade show active" id="cars" role="tabpanel">
                 @if (!Model.VehicleOwnerships.Any())
                 {
                     <p class="text-muted text-center py-3 mb-0">Khách hàng chưa sở hữu chiếc xe nào.</p>
@@ -99,9 +94,7 @@
                     </div>
                 }
             </div>
-
-            <!-- 2. Orders -->
-            <div class="tab-pane fade" id="orders" role="tabpanel">
+<div class="tab-pane fade" id="orders" role="tabpanel">
                 @if (!Model.Orders.Any())
                 {
                     <p class="text-muted text-center py-3 mb-0">Chưa có đơn đăng ký mua xe.</p>
@@ -135,9 +128,7 @@
                     </div>
                 }
             </div>
-
-            <!-- 3. Warranties -->
-            <div class="tab-pane fade" id="warranties" role="tabpanel">
+<div class="tab-pane fade" id="warranties" role="tabpanel">
                 @if (!Model.Warranties.Any())
                 {
                     <p class="text-muted text-center py-3 mb-0">Không có hồ sơ bảo hành nào.</p>
@@ -173,9 +164,7 @@
                     </div>
                 }
             </div>
-
-            <!-- 4. Maintenance -->
-            <div class="tab-pane fade" id="maintenance" role="tabpanel">
+<div class="tab-pane fade" id="maintenance" role="tabpanel">
                 @if (!Model.MaintenanceHistories.Any())
                 {
                     <p class="text-muted text-center py-3 mb-0">Chưa có lịch sử bảo dưỡng nào.</p>

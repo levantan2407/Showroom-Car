@@ -13,8 +13,7 @@
 </div>
 
 <div class="row g-4">
-    <!-- Left Column: Details -->
-    <div class="col-lg-8">
+<div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
                 <h5 class="fw-bold text-dark mb-0">Hồ Sơ Bảo Hành Xe</h5>
@@ -52,9 +51,7 @@
                 @(string.IsNullOrEmpty(Model.Conditions) ? "Bảo hành chính hãng theo tiêu chuẩn của nhà sản xuất." : Model.Conditions)
             </div>
         </div>
-
-        <!-- Associated Requests -->
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
             <div class="p-3 bg-light border-bottom">
                 <h6 class="fw-bold text-dark mb-0"><i class="bi bi-tools text-danger me-2"></i>Lịch Sử Yêu Cầu Bảo Hành Của Xe Này (@Model.WarrantyRequests.Count)</h6>
             </div>
@@ -96,9 +93,7 @@
             </div>
         </div>
     </div>
-
-    <!-- Right Column: Extend Form -->
-    <div class="col-lg-4">
+<div class="col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <h6 class="fw-bold text-primary mb-2"><i class="bi bi-calendar-plus me-1"></i>Gia Hạn Bảo Hành</h6>
             <p class="text-muted small">Cộng thêm thời hạn bảo hành khi có căn cứ nghiệp vụ hoặc khách hàng mua gói gia hạn.</p>

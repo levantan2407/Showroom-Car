@@ -52,7 +52,6 @@ namespace CarShowroom.Models
         [Display(Name = "Ngày cập nhật")]
         public DateTime? UpdatedAt { get; set; }
 
-        // Navigation
         public virtual Warranty? Warranty { get; set; }
     }
 }

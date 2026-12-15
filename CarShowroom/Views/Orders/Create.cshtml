@@ -6,8 +6,7 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <!-- Notice Banner -->
-            <div class="alert alert-info border-0 shadow-sm rounded-4 p-4 mb-4 d-flex align-items-start gap-3">
+<div class="alert alert-info border-0 shadow-sm rounded-4 p-4 mb-4 d-flex align-items-start gap-3">
                 <i class="bi bi-info-circle-fill fs-3 text-primary flex-shrink-0"></i>
                 <div>
                     <h5 class="fw-bold mb-1">Lưu ý quan trọng về quy trình đăng ký</h5>
@@ -24,8 +23,7 @@
                 </div>
 
                 <div class="card-body p-4 p-md-5">
-                    <!-- Selected Car Summary Card -->
-                    <div class="card border rounded-3 p-3 mb-4 bg-light">
+<div class="card border rounded-3 p-3 mb-4 bg-light">
                         <div class="row align-items-center g-3">
                             <div class="col-md-3">
                                 <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" : Model.ImageUrl)" 
@@ -44,9 +42,7 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Registration Form -->
-                    <form asp-action="Create" method="post">
+<form asp-action="Create" method="post">
                         @Html.AntiForgeryToken()
                         <input type="hidden" asp-for="CarId" />
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>

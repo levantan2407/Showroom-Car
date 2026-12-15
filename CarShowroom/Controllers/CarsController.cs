@@ -16,7 +16,6 @@ namespace CarShowroom.Controllers
             _context = context;
         }
 
-        // GET: Cars
         public async Task<IActionResult> Index(CarFilterViewModel filter)
         {
             var query = _context.Cars
@@ -25,7 +24,6 @@ namespace CarShowroom.Controllers
                 .Include(c => c.CarModel)
                 .AsQueryable();
 
-            // Filter: Search Name
             if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
             {
                 var term = filter.SearchTerm.Trim().ToLower();
@@ -34,37 +32,31 @@ namespace CarShowroom.Controllers
                                       || (c.CarCode != null && c.CarCode.ToLower().Contains(term)));
             }
 
-            // Filter: Brand
             if (filter.BrandId.HasValue && filter.BrandId.Value > 0)
             {
                 query = query.Where(c => c.BrandId == filter.BrandId.Value);
             }
 
-            // Filter: Category
             if (filter.CategoryId.HasValue && filter.CategoryId.Value > 0)
             {
                 query = query.Where(c => c.CategoryId == filter.CategoryId.Value);
             }
 
-            // Filter: Min Price
             if (filter.MinPrice.HasValue)
             {
                 query = query.Where(c => c.Price >= filter.MinPrice.Value);
             }
 
-            // Filter: Max Price
             if (filter.MaxPrice.HasValue)
             {
                 query = query.Where(c => c.Price <= filter.MaxPrice.Value);
             }
 
-            // Filter: Year
             if (filter.Year.HasValue)
             {
                 query = query.Where(c => c.Year == filter.Year.Value);
             }
 
-            // Sorting
             query = filter.SortOrder switch
             {
                 "price_asc" => query.OrderBy(c => c.Price),
@@ -74,7 +66,6 @@ namespace CarShowroom.Controllers
                 _ => query.OrderByDescending(c => c.CreatedAt)
             };
 
-            // Pagination
             var totalItems = await query.CountAsync();
             var pageSize = filter.PageSize > 0 ? filter.PageSize : 9;
             var currentPage = filter.CurrentPage > 0 ? filter.CurrentPage : 1;
@@ -96,7 +87,6 @@ namespace CarShowroom.Controllers
             return View(filter);
         }
 
-        // GET: Cars/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -109,7 +99,6 @@ namespace CarShowroom.Controllers
 
             if (car == null) return NotFound();
 
-            // Load related cars of same brand or category
             var relatedCars = await _context.Cars
                 .Include(c => c.Brand)
                 .Where(c => c.Id != car.Id && (c.BrandId == car.BrandId || c.CategoryId == car.CategoryId))

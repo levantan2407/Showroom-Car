@@ -1,44 +1,34 @@
-/* Google Fonts & Modern SaaS Design System */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* Modern SaaS Color Palette: White, Blue, Light Violet, and Light Gray */
-    --primary-blue: #2563eb;          /* Vibrant Royal SaaS Blue */
-    --primary-blue-hover: #1d4ed8;    /* Deep Blue Hover */
-    --primary-blue-light: #eff6ff;    /* Soft Blue Tint */
-    --primary-blue-subtle: #dbeafe;   /* Light Blue Accent */
+--primary-blue: #2563eb;
+    --primary-blue-hover: #1d4ed8;
+    --primary-blue-light: #eff6ff;
+    --primary-blue-subtle: #dbeafe;
     
-    --accent-indigo: #6366f1;         /* Light Violet / Indigo */
-    --accent-indigo-hover: #4f46e5;   /* Deep Indigo */
-    --accent-violet-light: #f5f3ff;   /* Lavender Tint */
-    --accent-violet-tint: #ede9fe;    /* Subtle Violet */
+    --accent-indigo: #6366f1;
+    --accent-indigo-hover: #4f46e5;
+    --accent-violet-light: #f5f3ff;
+    --accent-violet-tint: #ede9fe;
     --accent-violet-text: #7c3aed;
-
-    /* Theme Mapping (Maintains full compatibility with existing view classes) */
-    --primary-navy: #1e3a8a;          /* Deep Blue for gradient start */
-    --navy-card: #4f46e5;             /* Light Violet / Indigo for gradient end */
-    --navy-light: #6366f1;            /* Light Indigo */
-    --accent-blue: #2563eb;           /* Core Action Blue */
+--primary-navy: #1e3a8a;
+    --navy-card: #4f46e5;
+    --navy-light: #6366f1;
+    --accent-blue: #2563eb;
     --accent-blue-hover: #1d4ed8;
-    --accent-gold: #818cf8;           /* Modern Light Violet Accent */
+    --accent-gold: #818cf8;
     --accent-gold-hover: #6366f1;
-
-    /* Surfaces & Neutrals (Trắng & Xám sáng) */
-    --bg-canvas: #f8fafc;             /* Clean Light Slate Canvas */
-    --bg-card: #ffffff;               /* Pure White */
-    --bg-sidebar: #ffffff;            /* Modern Light SaaS Sidebar */
-    --border-subtle: #e2e8f0;         /* Refined Light Gray Border */
+--bg-canvas: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --border-subtle: #e2e8f0;
     --border-card: rgba(226, 232, 240, 0.9);
     --border-input: #cbd5e1;
-
-    /* Typography Colors */
-    --text-main: #0f172a;             /* Slate 900 */
-    --text-secondary: #334155;        /* Slate 700 */
-    --text-muted: #64748b;            /* Slate 500 */
-    --text-subtle: #94a3b8;           /* Slate 400 */
-
-    /* Shadows & Border Radius */
-    --card-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+--text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+--card-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
     --hover-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 8px 10px -6px rgba(37, 99, 235, 0.04);
     --modal-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
     --border-radius: 12px;
@@ -52,10 +42,6 @@ body {
     display: flex;
     flex-direction: column;
 }
-
-/* =========================================================
-   1. BRAND LOGO & HEADER STYLING
-   ========================================================= */
 .navbar-brand-logo {
     display: inline-flex;
     align-items: center;
@@ -85,10 +71,6 @@ body {
 .navbar-brand-logo span.accent {
     color: var(--primary-blue);
 }
-
-/* =========================================================
-   2. PUBLIC NAVBAR (MODERN CLEAN WHITE WITH BLUE ACCENT)
-   ========================================================= */
 .navbar-custom {
     background-color: #ffffff !important;
     border-bottom: 1px solid var(--border-subtle);
@@ -121,10 +103,6 @@ body {
 .navbar-custom .navbar-toggler-icon {
     filter: invert(0.2);
 }
-
-/* =========================================================
-   3. HERO BANNER & PAGE HEADER GRADIENTS
-   ========================================================= */
 .hero-banner {
     position: relative;
     background: 
@@ -201,10 +179,6 @@ body {
         font-size: 2.25rem;
     }
 }
-
-/* =========================================================
-   4. CARDS & GRID COMPONENTS
-   ========================================================= */
 .card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -305,8 +279,6 @@ body {
 .car-spec-item i {
     color: var(--primary-blue);
 }
-
-/* Brand Chips */
 .brand-card {
     background: #ffffff;
     border: 1px solid var(--border-subtle);
@@ -330,10 +302,6 @@ body {
     font-size: 1rem;
     margin-top: 6px;
 }
-
-/* =========================================================
-   5. BUTTONS (VIBRANT BLUE & INDIGO GRADIENTS)
-   ========================================================= */
 .btn-gold {
     background: linear-gradient(135deg, var(--primary-blue), var(--accent-indigo));
     color: #ffffff !important;
@@ -415,16 +383,10 @@ body {
     border-color: #94a3b8;
     color: #0f172a;
 }
-
-/* =========================================================
-   6. MODERN SAAS ADMIN DASHBOARD LAYOUT
-   ========================================================= */
 .admin-wrapper {
     display: flex;
     min-height: 100vh;
 }
-
-/* Clean Light SaaS Sidebar */
 .admin-sidebar {
     width: 270px;
     background: #ffffff;
@@ -497,8 +459,6 @@ body {
     padding: 1rem 1.25rem;
     border-top: 1px solid #f1f5f9;
 }
-
-/* Admin Main Content */
 .admin-content {
     flex-grow: 1;
     background: var(--bg-canvas);
@@ -515,8 +475,6 @@ body {
     justify-content: space-between;
     box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.02);
 }
-
-/* Stat Cards (Modern SaaS Metric Cards) */
 .stat-card {
     background: #ffffff;
     border-radius: 14px;
@@ -542,10 +500,6 @@ body {
     justify-content: center;
     font-size: 1.4rem;
 }
-
-/* =========================================================
-   7. FORM CONTROLS & TABLES (CLEAN SAAS STYLE)
-   ========================================================= */
 .form-control, .form-select {
     border: 1px solid var(--border-input);
     border-radius: 8px;
@@ -573,10 +527,6 @@ body {
 .table-hover > tbody > tr:hover > * {
     --bs-table-hover-bg: #f8fafc;
 }
-
-/* =========================================================
-   8. BADGES & NOTIFICATIONS (SUBTLE PASTEL SAAS TINTS)
-   ========================================================= */
 .badge {
     border-radius: 6px;
     font-weight: 600;
@@ -616,10 +566,6 @@ body {
 .badge-status-sold { background-color: #ef4444; color: #fff; }
 .badge-status-deposit { background-color: #f59e0b; color: #fff; }
 .badge-status-stopped { background-color: #64748b; color: #fff; }
-
-/* =========================================================
-   9. PUBLIC FOOTER
-   ========================================================= */
 .footer-custom {
     background-color: #0f172a;
     color: #94a3b8;
@@ -656,10 +602,6 @@ body {
 .footer-custom ul li {
     margin-bottom: 0.6rem;
 }
-
-/* =========================================================
-   10. RESPONSIVE MOBILE DRAWER (TABLET & PHONE)
-   ========================================================= */
 @media (max-width: 991.98px) {
     .admin-sidebar {
         position: fixed;

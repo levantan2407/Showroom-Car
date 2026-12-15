@@ -24,7 +24,6 @@ namespace CarShowroom.Controllers
             _context = context;
         }
 
-        // GET: /Account/Login
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
@@ -39,7 +38,6 @@ namespace CarShowroom.Controllers
             return View();
         }
 
-        // POST: /Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
@@ -84,7 +82,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // GET: /Account/Register
         [HttpGet]
         public IActionResult Register()
         {
@@ -95,7 +92,6 @@ namespace CarShowroom.Controllers
             return View();
         }
 
-        // POST: /Account/Register
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
@@ -125,10 +121,8 @@ namespace CarShowroom.Controllers
 
             if (result.Succeeded)
             {
-                // Assign role "User" (never allow user to register Admin role)
                 await _userManager.AddToRoleAsync(user, "User");
 
-                // Create Customer record in DB
                 var customer = new Customer
                 {
                     UserId = user.Id,
@@ -141,7 +135,6 @@ namespace CarShowroom.Controllers
                 _context.Customers.Add(customer);
                 await _context.SaveChangesAsync();
 
-                // Sign in automatically
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 TempData["SuccessMessage"] = "Đăng ký tài khoản thành công! Chào mừng bạn đến với AutoCare Showroom.";
                 return RedirectToAction("Index", "Home");
@@ -155,7 +148,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Account/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -165,7 +157,6 @@ namespace CarShowroom.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // GET: /Account/Profile
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> Profile()
@@ -184,7 +175,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Account/Profile
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -202,7 +192,6 @@ namespace CarShowroom.Controllers
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {
-                // Also update Customer record
                 var customer = await _context.Customers.FirstOrDefaultAsync(c => c.UserId == user.Id);
                 if (customer != null)
                 {
@@ -225,7 +214,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // GET: /Account/ChangePassword
         [Authorize]
         [HttpGet]
         public IActionResult ChangePassword()
@@ -233,7 +221,6 @@ namespace CarShowroom.Controllers
             return View();
         }
 
-        // POST: /Account/ChangePassword
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -260,18 +247,13 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // GET: /Account/AccessDenied
         [HttpGet]
         public IActionResult AccessDenied()
         {
             return View();
         }
 
-        // ==========================================
-        // QUÊN MẬT KHẨU & ĐẶT LẠI MẬT KHẨU
-        // ==========================================
 
-        // GET: /Account/ForgotPassword
         [HttpGet]
         public IActionResult ForgotPassword()
         {
@@ -282,7 +264,6 @@ namespace CarShowroom.Controllers
             return View(new ForgotPasswordViewModel());
         }
 
-        // POST: /Account/ForgotPassword
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
@@ -305,7 +286,6 @@ namespace CarShowroom.Controllers
                 return View(model);
             }
 
-            // Tạo Token đặt lại mật khẩu an toàn qua ASP.NET Core Identity
             var token = await _userManager.GeneratePasswordResetTokenAsync(user);
             var resetLink = Url.Action("ResetPassword", "Account", new { email = user.Email, token = token }, Request.Scheme);
 
@@ -316,7 +296,6 @@ namespace CarShowroom.Controllers
             return View("ForgotPasswordConfirmation");
         }
 
-        // GET: /Account/ResetPassword
         [HttpGet]
         public async Task<IActionResult> ResetPassword(string? email, string? token)
         {
@@ -342,7 +321,6 @@ namespace CarShowroom.Controllers
             return View(model);
         }
 
-        // POST: /Account/ResetPassword
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
@@ -362,10 +340,8 @@ namespace CarShowroom.Controllers
             var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
             if (result.Succeeded)
             {
-                // Cập nhật SecurityStamp để hủy các phiên đăng nhập cũ
                 await _userManager.UpdateSecurityStampAsync(user);
 
-                // Mở khóa nếu tài khoản đang bị khóa do nhập sai mật khẩu nhiều lần
                 if (await _userManager.IsLockedOutAsync(user))
                 {
                     await _userManager.SetLockoutEndDateAsync(user, null);
